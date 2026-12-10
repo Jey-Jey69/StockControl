@@ -158,8 +158,11 @@ def editar_categoria(id):
 @permiso_requerido("categorias")
 def eliminar_categoria(id):
     categoria = obtener_o_404(Categoria, id)
-    if categoria.productos:
+    if any(p.activo for p in categoria.productos):
         flash("No se puede eliminar: la categoría tiene productos.", "danger")
+    elif categoria.productos:
+        flash("No se puede eliminar: la categoría tiene productos eliminados "
+              "que conservan su historial de movimientos.", "danger")
     else:
         db.session.delete(categoria)
         db.session.commit()
