@@ -14,7 +14,7 @@ CREATE TABLE Usuarios (
     password_hash VARCHAR(255) NOT NULL,
     telefono VARCHAR(20) NULL,
     rol VARCHAR(20) NOT NULL
-        CHECK (rol IN ('admin', 'supervisor', 'almacenista', 'vendedor', 'consulta')),
+        CHECK (rol IN ('admin', 'supervisor', 'almacenista', 'vendedor', 'consultar')),
     activo BIT NOT NULL DEFAULT 1,
 );
 GO
