@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-end encabezado">
+  <div>
+    <div class="etiqueta">Análisis</div>
+    <h1>Reportes<span>.</span></h1>
+    <p>Estado general del inventario.</p>
+  </div>
+  <a href="{{ url_for('exportar_csv') }}" class="btn btn-acento"><i class="bi bi-download"></i> Exportar a Excel (CSV)</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="kpi azul">
+    <div class="nombre">Unidades que entraron</div><div class="valor">{{ entradas }}</div></div></div>
+  <div class="col-md-4"><div class="kpi ambar">
+    <div class="nombre">Unidades que salieron</div><div class="valor">{{ salidas }}</div></div></div>
+  <div class="col-md-4"><div class="kpi verde">
+    <div class="nombre">Valor total (RD$)</div><div class="valor">{{ "{:,.2f}".format(valor_total) }}</div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Inventario por categoría</div>
+      <table class="tabla">
+        <thead><tr><th>Categoría</th><th class="text-end">Productos</th><th class="text-end">Unidades</th><th class="text-end">Valor (RD$)</th></tr></thead>
+        <tbody>
+        {% for c in por_categoria %}
+          <tr>
+            <td class="fw-semibold">{{ c.nombre }}</td>
+            <td class="text-end mono">{{ c.productos }}</td>
+            <td class="text-end mono">{{ c.unidades }}</td>
+            <td class="text-end mono">{{ "{:,.2f}".format(c.valor) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Productos para reabastecer</div>
+      <table class="tabla">
+        <tbody>
+        {% for p in stock_bajo %}
+          <tr>
+            <td>{{ p.nombre }}</td>
+            <td class="text-end"><span class="estado alerta">Faltan {{ p.stock_minimo - p.stock }}</span></td>
+          </tr>
+        {% else %}
+          <tr><td class="vacio">No hay productos por reabastecer.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

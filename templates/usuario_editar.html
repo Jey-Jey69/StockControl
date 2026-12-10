@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block titulo %}Editar usuario{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div class="etiqueta">Usuarios</div>
+  <h1>{{ u.nombre_usuario }}<span>.</span></h1>
+  <p>Modifica los datos, el rol o restablece la contraseña.</p>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Datos del usuario</div>
+      <div class="tarjeta-cuerpo">
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nombre completo</label>
+              <input class="form-control" name="nombre_completo" value="{{ u.nombre_completo }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Correo electrónico</label>
+              <input class="form-control" type="email" name="correo" value="{{ u.correo_electronico }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Teléfono</label>
+              <input class="form-control" name="telefono" value="{{ u.telefono or '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Rol</label>
+              <select class="form-select" name="rol" required>
+                {% for r in roles %}
+                  <option value="{{ r }}" {{ "selected" if u.rol == r }}>{{ r|capitalize }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="activo" value="1" id="activo" {{ "checked" if u.activo }}>
+                <label class="form-check-label" for="activo">Usuario activo (puede iniciar sesión)</label>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4">
+            <button class="btn btn-acento">Guardar cambios</button>
+            <a href="{{ url_for('usuarios') }}" class="btn btn-borde ms-2">Volver</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Restablecer contraseña</div>
+      <div class="tarjeta-cuerpo">
+        <form method="post" action="{{ url_for('restablecer_password', id=u.id) }}">
+          <div class="mb-3">
+            <label class="form-label">Nueva contraseña</label>
+            <input class="form-control" type="password" name="nueva" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Confirmar contraseña</label>
+            <input class="form-control" type="password" name="confirmar" required>
+          </div>
+          <button class="btn btn-borde w-100"><i class="bi bi-key"></i> Restablecer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

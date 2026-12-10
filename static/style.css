@@ -1,0 +1,215 @@
+:root {
+  --fondo: #0b0d11;
+  --panel: #13161c;
+  --panel-2: #191d24;
+  --borde: #252a33;
+  --texto: #e8eaef;
+  --suave: #8a92a0;
+  --acento: #2dd4bf;
+  --acento-osc: #14b8a6;
+  --azul: #60a5fa;
+  --verde: #4ade80;
+  --ambar: #fbbf24;
+  --rojo: #f87171;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--fondo);
+  --bs-body-color: var(--texto);
+  --bs-border-color: var(--borde);
+  --bs-secondary-color: var(--suave);
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 1px 1px, #ffffff08 1px, transparent 0) 0 0 / 22px 22px,
+    var(--fondo);
+  min-height: 100vh;
+}
+
+.mono { font-family: "JetBrains Mono", monospace; }
+
+/* ---------- Layout ---------- */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--borde);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.marca { font-size: 1.25rem; font-weight: 700; margin-bottom: 32px; padding: 0 8px; }
+.marca i, .marca span { color: var(--acento); }
+
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.sidebar nav a {
+  color: var(--suave);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 500;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.sidebar nav a:hover { background: var(--panel-2); color: var(--texto); }
+.sidebar nav a.activo { background: #2dd4bf1a; color: var(--acento); }
+
+.perfil { border-top: 1px solid var(--borde); padding-top: 16px; }
+.perfil .nombre { font-weight: 600; font-size: .9rem; }
+.perfil .rol {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--acento);
+}
+
+.contenido { flex: 1; padding: 40px 48px; max-width: 1300px; }
+
+/* ---------- Encabezado de pagina ---------- */
+.etiqueta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--acento);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.etiqueta::before { content: ""; width: 28px; height: 2px; background: var(--acento); }
+
+.encabezado { margin-bottom: 32px; }
+.encabezado h1 { font-size: 2.6rem; font-weight: 700; margin: 8px 0 4px; letter-spacing: -.02em; }
+.encabezado h1 span { color: var(--acento); }
+.encabezado p { color: var(--suave); margin: 0; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.tarjeta-titulo {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--suave);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--borde);
+}
+.tarjeta-cuerpo { padding: 24px; }
+
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--suave);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.kpi .nombre {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .7rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+.kpi .valor { font-family: "JetBrains Mono", monospace; font-size: 2.2rem; font-weight: 500; margin-top: 6px; }
+.kpi.azul  { border-top-color: var(--azul); }
+.kpi.verde { border-top-color: var(--verde); }
+.kpi.ambar { border-top-color: var(--ambar); }
+.kpi.rojo  { border-top-color: var(--rojo); }
+
+/* ---------- Tablas ---------- */
+.tabla { width: 100%; margin: 0; }
+.tabla th {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--suave);
+  font-weight: 500;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--borde);
+}
+.tabla td { padding: 16px 24px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+.tabla tr:last-child td { border-bottom: none; }
+.tabla tbody tr:hover { background: var(--panel-2); }
+.vacio { text-align: center; color: var(--suave); padding: 40px !important; }
+
+/* ---------- Etiquetas de estado ---------- */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+}
+.estado::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.estado.ok      { background: #4ade801a; color: var(--verde); }
+.estado.alerta  { background: #f871711a; color: var(--rojo); }
+.estado.entrada { background: #60a5fa1a; color: var(--azul); }
+.estado.salida  { background: #fbbf241a; color: var(--ambar); }
+
+/* ---------- Formularios y botones ---------- */
+.form-control, .form-select {
+  background: var(--panel-2);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--texto);
+}
+.form-control:focus, .form-select:focus {
+  background: var(--panel-2);
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px #2dd4bf26;
+  color: var(--texto);
+}
+.form-label { color: var(--suave); font-size: .85rem; }
+
+.btn-acento {
+  background: var(--acento);
+  color: #04201c;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  box-shadow: 0 6px 20px #2dd4bf33;
+}
+.btn-acento:hover { background: var(--acento-osc); color: #04201c; }
+
+.btn-borde {
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  background: transparent;
+}
+.btn-borde:hover { border-color: var(--suave); color: var(--texto); }
+.btn-borde.peligro { color: var(--rojo); }
+.btn-borde.peligro:hover { border-color: var(--rojo); }
+
+/* ---------- Login ---------- */
+.login-caja { max-width: 400px; margin: 10vh auto 0; }
+
+.alert { border-radius: 12px; }
+
+.tabla td.mono { white-space: nowrap; }
+
+.tabla-compacta th, .tabla-compacta td { padding: 12px 14px; }
+.tabla-compacta td { white-space: nowrap; font-size: .9rem; }

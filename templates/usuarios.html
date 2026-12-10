@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div class="etiqueta">Administración</div>
+  <h1>Usuarios<span>.</span></h1>
+  <p>Quién puede entrar al sistema y qué puede hacer.</p>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Nuevo usuario</div>
+      <div class="tarjeta-cuerpo">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Nombre de usuario</label>
+            <input class="form-control" name="nombre_usuario" value="{{ datos.get('nombre_usuario', '') }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nombre completo</label>
+            <input class="form-control" name="nombre_completo" value="{{ datos.get('nombre_completo', '') }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correo electrónico</label>
+            <input class="form-control" type="email" name="correo" value="{{ datos.get('correo', '') }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Teléfono (opcional)</label>
+            <input class="form-control" name="telefono" value="{{ datos.get('telefono', '') }}" placeholder="809-000-0000">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Rol</label>
+            <select class="form-select" name="rol" required>
+              <option value="">Seleccione…</option>
+              {% for r in roles %}
+                <option value="{{ r }}" {{ "selected" if datos.get('rol') == r }}>{{ r|capitalize }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input class="form-control" type="password" name="password" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Confirmar contraseña</label>
+            <input class="form-control" type="password" name="confirmar" required>
+          </div>
+          <button class="btn btn-acento w-100">Crear usuario</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Listado</div>
+      <table class="tabla">
+        <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+        <tbody>
+        {% for u in usuarios %}
+          <tr>
+            <td class="mono">{{ u.nombre_usuario }}</td>
+            <td>{{ u.nombre_completo }}<div class="text-secondary small">{{ u.correo_electronico }}</div></td>
+            <td><span class="estado entrada">{{ u.rol|capitalize }}</span></td>
+            <td>
+              {% if u.activo %}<span class="estado ok">Activo</span>
+              {% else %}<span class="estado alerta">Inactivo</span>{% endif %}
+            </td>
+            <td class="text-end"><a href="{{ url_for('editar_usuario', id=u.id) }}" class="btn btn-borde">Editar</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block titulo %}Movimientos{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div class="etiqueta">Inventario</div>
+  <h1>Movimientos<span>.</span></h1>
+  <p>Entradas y salidas de mercancía.</p>
+</div>
+
+<div class="row g-3">
+  {% if tipos_permitidos %}
+  <div class="col-lg-3">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Registrar movimiento</div>
+      <div class="tarjeta-cuerpo">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Producto</label>
+            <select class="form-select" name="producto_id" required>
+              <option value="">Seleccione…</option>
+              {% for p in productos %}
+                <option value="{{ p.id }}">{{ p.codigo }} · {{ p.nombre }} (stock: {{ p.stock }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tipo</label>
+            <select class="form-select" name="tipo" required>
+              {% for t in tipos_permitidos %}
+                <option value="{{ t }}">{{ t|capitalize }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Cantidad</label>
+            <input class="form-control mono" type="number" min="1" name="cantidad" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Motivo</label>
+            <input class="form-control" name="motivo" placeholder="Compra, venta, devolución…">
+          </div>
+          <button class="btn btn-acento w-100">Registrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="{{ 'col-lg-9' if tipos_permitidos else 'col-12' }}">
+    <form method="get" class="row g-2 mb-3">
+      <div class="col-md-6">
+        <select class="form-select" name="producto">
+          <option value="">Todos los productos</option>
+          {% for p in productos %}
+            <option value="{{ p.id }}" {{ "selected" if producto_id == p.id }}>{{ p.nombre }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="tipo">
+          <option value="">Todos</option>
+          <option value="ENTRADA" {{ "selected" if tipo == "ENTRADA" }}>Entradas</option>
+          <option value="SALIDA" {{ "selected" if tipo == "SALIDA" }}>Salidas</option>
+        </select>
+      </div>
+      <div class="col-md-3"><button class="btn btn-borde w-100 h-100"><i class="bi bi-funnel"></i> Filtrar</button></div>
+    </form>
+
+    <div class="tarjeta table-responsive">
+      <table class="tabla tabla-compacta">
+        <thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th class="text-end">Cant.</th><th>Usuario</th><th>Motivo</th></tr></thead>
+        <tbody>
+        {% for m in movimientos %}
+          <tr>
+            <td class="mono">{{ m.fecha.strftime("%d/%m/%Y %H:%M") }}</td>
+            <td class="fw-semibold">{{ m.producto.nombre }}</td>
+            <td><span class="estado {{ m.tipo|lower }}">{{ m.tipo|capitalize }}</span></td>
+            <td class="text-end mono">{{ m.cantidad }}</td>
+            <td class="text-secondary">{{ m.usuario.nombre_usuario }}</td>
+            <td class="text-secondary">{{ m.motivo or "—" }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="vacio">No hay movimientos.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

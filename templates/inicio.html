@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div class="etiqueta">Panel principal</div>
+  <h1>Hola, {{ usuario_actual.nombre_completo.split()[0] }}<span>.</span></h1>
+  <p>Resumen del inventario al día de hoy.</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="kpi azul">
+    <div class="nombre">Productos</div><div class="valor">{{ total_productos }}</div></div></div>
+  <div class="col-md-3"><div class="kpi verde">
+    <div class="nombre">Unidades</div><div class="valor">{{ unidades }}</div></div></div>
+  <div class="col-md-3"><div class="kpi ambar">
+    <div class="nombre">Valor (RD$)</div><div class="valor">{{ "{:,.2f}".format(valor_total) }}</div></div></div>
+  <div class="col-md-3"><div class="kpi rojo">
+    <div class="nombre">Stock bajo</div><div class="valor">{{ stock_bajo|length }}</div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo"><i class="bi bi-exclamation-triangle"></i> Alertas de stock bajo</div>
+      <table class="tabla">
+        <tbody>
+        {% for p in stock_bajo %}
+          <tr>
+            <td><span class="mono">{{ p.codigo }}</span></td>
+            <td>{{ p.nombre }}</td>
+            <td class="text-end"><span class="estado alerta">{{ p.stock }} / mín. {{ p.stock_minimo }}</span></td>
+          </tr>
+        {% else %}
+          <tr><td class="vacio">Todo en orden, no hay alertas.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo"><i class="bi bi-clock-history"></i> Últimos movimientos</div>
+      <table class="tabla">
+        <tbody>
+        {% for m in ultimos %}
+          <tr>
+            <td>{{ m.producto.nombre }}</td>
+            <td><span class="estado {{ m.tipo|lower }}">{{ m.tipo|capitalize }}</span></td>
+            <td class="text-end mono">{{ m.cantidad }}</td>
+          </tr>
+        {% else %}
+          <tr><td class="vacio">Aún no hay movimientos.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

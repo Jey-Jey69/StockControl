@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Mi perfil{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div class="etiqueta">Cuenta</div>
+  <h1>Mi perfil<span>.</span></h1>
+  <p>Tus datos y tu contraseña.</p>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Mis datos</div>
+      <table class="tabla">
+        <tbody>
+          <tr><td class="text-secondary">Usuario</td><td class="mono">{{ usuario_actual.nombre_usuario }}</td></tr>
+          <tr><td class="text-secondary">Nombre</td><td>{{ usuario_actual.nombre_completo }}</td></tr>
+          <tr><td class="text-secondary">Correo</td><td>{{ usuario_actual.correo_electronico }}</td></tr>
+          <tr><td class="text-secondary">Teléfono</td><td>{{ usuario_actual.telefono or "—" }}</td></tr>
+          <tr><td class="text-secondary">Rol</td><td><span class="estado entrada">{{ usuario_actual.rol|capitalize }}</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Cambiar contraseña</div>
+      <div class="tarjeta-cuerpo">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Contraseña actual</label>
+            <input class="form-control" type="password" name="actual" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nueva contraseña</label>
+            <input class="form-control" type="password" name="nueva" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Confirmar nueva contraseña</label>
+            <input class="form-control" type="password" name="confirmar" required>
+          </div>
+          <button class="btn btn-acento">Cambiar contraseña</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

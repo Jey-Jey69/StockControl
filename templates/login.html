@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block contenido %}
+<div class="login-caja">
+  <div class="encabezado text-center">
+    <div class="etiqueta justify-content-center">Sistema de inventario</div>
+    <h1>StockControl<span>.</span></h1>
+    <p>Ingresa con tu usuario para continuar.</p>
+  </div>
+
+  <div class="tarjeta">
+    <div class="tarjeta-cuerpo">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Usuario</label>
+          <input class="form-control" name="usuario" required autofocus>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Contraseña</label>
+          <input class="form-control" type="password" name="password" required>
+        </div>
+        <button class="btn btn-acento w-100" type="submit">Entrar</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

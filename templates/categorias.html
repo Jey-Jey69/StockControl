@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Categorías{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div class="etiqueta">Inventario</div>
+  <h1>Categorías<span>.</span></h1>
+  <p>Agrupa tus productos para encontrarlos más rápido.</p>
+</div>
+
+<div class="row g-3">
+  {% if puede("categorias") %}
+  <div class="col-lg-4">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">{{ "Editar categoría" if editar else "Nueva categoría" }}</div>
+      <div class="tarjeta-cuerpo">
+        <form method="post"
+              action="{{ url_for('editar_categoria', id=editar.id) if editar else url_for('categorias') }}">
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" name="nombre" value="{{ editar.nombre if editar }}" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Descripción</label>
+            <input class="form-control" name="descripcion" value="{{ editar.descripcion or '' if editar }}">
+          </div>
+          <button class="btn btn-acento">Guardar</button>
+          {% if editar %}<a href="{{ url_for('categorias') }}" class="btn btn-borde ms-2">Cancelar</a>{% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="{{ 'col-lg-8' if puede('categorias') else 'col-12' }}">
+    <div class="tarjeta">
+      <div class="tarjeta-titulo">Listado</div>
+      <table class="tabla">
+        <thead><tr><th>Nombre</th><th>Descripción</th><th>Productos</th>
+          {% if puede("categorias") %}<th class="text-end">Acciones</th>{% endif %}</tr></thead>
+        <tbody>
+        {% for c in categorias %}
+          <tr>
+            <td class="fw-semibold">{{ c.nombre }}</td>
+            <td class="text-secondary">{{ c.descripcion or "—" }}</td>
+            <td class="mono">{{ c.productos|selectattr("activo")|list|length }}</td>
+            {% if puede("categorias") %}
+            <td class="text-end text-nowrap">
+              <a href="{{ url_for('categorias', editar=c.id) }}" class="btn btn-borde">Editar</a>
+              <form method="post" action="{{ url_for('eliminar_categoria', id=c.id) }}" class="d-inline"
+                    onsubmit="return confirm('¿Eliminar la categoría {{ c.nombre }}?')">
+                <button class="btn btn-borde peligro">Eliminar</button>
+              </form>
+            </td>
+            {% endif %}
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="vacio">No hay categorías.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
