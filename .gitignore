@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+.pytest_cache/
+tests/prueba.db
+evidencias/videos/
+*.csv
+.vscode/
